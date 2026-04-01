@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SVD Visualizer</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- MathJax for LaTeX Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .fade-transition {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Math block styling */
+        .math-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 text-slate-800">
+
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col h-[85vh]">
+
+        <!-- Header & Progress -->
+        <div class="bg-blue-600 text-white p-6">
+            <h1 class="text-3xl font-bold mb-2">Understanding SVD step-by-step</h1>
+            <p class="text-blue-100 text-sm">Demystifying <code>np.linalg.svd(A)</code> visually and mathematically.</p>
+
+            <!-- Progress Bar -->
+            <div class="mt-6 bg-blue-800 rounded-full h-2.5 w-full">
+                <div id="progress-bar" class="bg-blue-300 h-2.5 rounded-full transition-all duration-500 ease-out"
+                    style="width: 14%;"></div>
+            </div>
+            <div class="flex justify-between text-xs text-blue-200 mt-2 font-semibold">
+                <span>Start</span>
+                <span id="step-counter">Step 1 of 7</span>
+                <span>Finish</span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="flex-grow p-8 overflow-y-auto relative bg-white">
+            <div id="content-container" class="fade-transition fade-in max-w-3xl mx-auto pb-10">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="bg-slate-50 border-t border-slate-200 p-4 flex justify-between items-center px-8">
+            <button id="btn-prev" onclick="changeStep(-1)"
+                class="flex items-center space-x-2 px-5 py-2.5 rounded-lg text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors disabled:opacity-40 disabled:cursor-not-allowed font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                        clip-rule="evenodd" />
+                </svg>
+                <span>Back</span>
+            </button>
+
+            <button id="btn-next" onclick="changeStep(1)"
+                class="flex items-center space-x-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-md font-medium">
+                <span>Next Step</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                        clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/svd.js"></script>
+</body>
+
+</html>

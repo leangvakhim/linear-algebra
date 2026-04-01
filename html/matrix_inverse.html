@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Inverse Visualizer (np.linalg.inv)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        /* Custom styles for the matrix input brackets */
+        .matrix-bracket-left {
+            border-left: 3px solid #374151;
+            border-top: 3px solid #374151;
+            border-bottom: 3px solid #374151;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            width: 12px;
+        }
+
+        .matrix-bracket-right {
+            border-right: 3px solid #374151;
+            border-top: 3px solid #374151;
+            border-bottom: 3px solid #374151;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+            width: 12px;
+        }
+
+        /* Remove arrows from number inputs */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Transition for smooth step changing */
+        .fade-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ensure math scrollbar looks clean */
+        #math-display::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        #math-display::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen text-slate-800 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+
+    <div class="max-w-8xl mx-auto pt-10 pb-20 px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Matrix Inverse Visualizer
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Discover the mathematics behind <code
+                    class="bg-slate-200 px-2 py-1 rounded text-sm text-indigo-700 font-mono">np.linalg.inv()</code>.
+                Follow the step-by-step formula to invert your matrix.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Left Column: Input Matrix -->
+            <div
+                class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col items-center justify-start h-fit">
+
+                <!-- Dimension Toggle -->
+                <div class="flex bg-slate-100 p-1 rounded-lg mb-6 w-full relative">
+                    <div id="toggle-bg"
+                        class="absolute bg-white rounded-md shadow-sm h-8 w-[calc(50%-4px)] top-1 left-1 transition-transform duration-300">
+                    </div>
+                    <button id="btn-2x2"
+                        class="flex-1 relative z-10 py-1.5 text-sm font-semibold text-slate-800 transition-colors">2x2
+                        Matrix</button>
+                    <button id="btn-3x3"
+                        class="flex-1 relative z-10 py-1.5 text-sm font-semibold text-slate-500 transition-colors">3x3
+                        Matrix</button>
+                </div>
+
+                <h2 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Define Matrix A</h2>
+
+                <div class="flex items-stretch mb-4 min-h-[140px]">
+                    <div class="matrix-bracket-left"></div>
+
+                    <!-- 2x2 Grid -->
+                    <div id="grid-2x2" class="grid grid-cols-2 gap-3 p-2 items-center">
+                        <input type="number" id="mat2-a" value="4"
+                            class="w-14 h-14 sm:w-16 sm:h-16 text-center text-xl font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat2-b" value="7"
+                            class="w-14 h-14 sm:w-16 sm:h-16 text-center text-xl font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat2-c" value="2"
+                            class="w-14 h-14 sm:w-16 sm:h-16 text-center text-xl font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat2-d" value="6"
+                            class="w-14 h-14 sm:w-16 sm:h-16 text-center text-xl font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                    </div>
+
+                    <!-- 3x3 Grid (Hidden by default) -->
+                    <div id="grid-3x3" class="grid grid-cols-3 gap-2 p-2 hidden items-center">
+                        <input type="number" id="mat3-11" value="1"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat3-12" value="2"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat3-13" value="3"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+
+                        <input type="number" id="mat3-21" value="0"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat3-22" value="1"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat3-23" value="4"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+
+                        <input type="number" id="mat3-31" value="5"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat3-32" value="6"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                        <input type="number" id="mat3-33" value="0"
+                            class="w-10 h-10 sm:w-12 sm:h-12 text-center text-lg font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                    </div>
+
+                    <div class="matrix-bracket-right"></div>
+                </div>
+
+                <p class="text-xs text-slate-500 text-center mt-2">
+                    Edit the values above to see how it affects the calculation dynamically.
+                </p>
+            </div>
+
+            <!-- Right Column: Visualization Steps -->
+            <div
+                class="lg:col-span-8 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden flex flex-col">
+
+                <!-- Progress Indicator -->
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                    <span class="text-sm font-medium text-slate-500" id="step-counter">Step 1 of 8</span>
+                    <div class="flex gap-1" id="progress-dots">
+                        <!-- Dots injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Step Content -->
+                <div class="p-6 sm:p-8 flex-grow flex flex-col justify-center min-h-[350px]">
+                    <div id="step-content" class="fade-transition">
+                        <h3 id="step-title" class="text-2xl font-bold text-slate-800 mb-3">Title</h3>
+                        <p id="step-desc" class="text-slate-600 mb-6 leading-relaxed">Description goes here.</p>
+
+                        <!-- Math Container -->
+                        <div
+                            class="bg-slate-50 rounded-xl p-4 sm:p-6 border border-slate-100 overflow-x-auto flex justify-center items-center min-h-[140px]">
+                            <div id="math-display"
+                                class="text-lg md:text-xl text-slate-800 whitespace-nowrap px-4 py-2"></div>
+                        </div>
+
+                        <!-- Warning Message (Singular Matrix) -->
+                        <div id="singular-warning"
+                            class="hidden mt-6 bg-red-50 text-red-700 border border-red-200 rounded-lg p-4 flex items-start gap-3">
+                            <svg class="w-6 h-6 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                                </path>
+                            </svg>
+                            <div>
+                                <h4 class="font-bold">Matrix is Singular</h4>
+                                <p class="text-sm mt-1">Because the determinant is zero, we cannot divide by it. This
+                                    matrix does not have an inverse. Change the input values to proceed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="bg-slate-50 p-4 border-t border-slate-100 flex justify-between items-center">
+                    <button id="btn-prev"
+                        class="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                        Back
+                    </button>
+
+                    <button id="btn-next"
+                        class="flex items-center gap-2 px-6 py-2.5 rounded-lg font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition-all shadow-sm shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95">
+                        Next Step
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/matrix_inverse.js"></script>
+</body>
+
+</html>

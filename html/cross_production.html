@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross Product Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Ensure smooth transitions for dynamic class changes */
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        .duration-200 {
+            transition-duration: 200ms;
+        }
+
+        .duration-300 {
+            transition-duration: 300ms;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-white p-6 flex flex-col items-center justify-center font-sans">
+
+    <div class="max-w-6xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+
+        <!-- Header -->
+        <div class="bg-indigo-600 p-6 text-white text-center">
+            <h1 class="text-3xl font-bold flex items-center justify-center gap-3">
+                <!-- Calculator Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-8 h-8">
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16.01" y1="14" y2="14" />
+                    <line x1="16" x2="16.01" y1="18" y2="18" />
+                    <line x1="16" x2="16.01" y1="10" y2="10" />
+                    <line x1="12" x2="12.01" y1="14" y2="14" />
+                    <line x1="12" x2="12.01" y1="18" y2="18" />
+                    <line x1="12" x2="12.01" y1="10" y2="10" />
+                    <line x1="8" x2="8.01" y1="14" y2="14" />
+                    <line x1="8" x2="8.01" y1="18" y2="18" />
+                    <line x1="8" x2="8.01" y1="10" y2="10" />
+                </svg>
+                Visualizing <code
+                    class="bg-indigo-800 px-3 py-1 rounded-md ml-2 shadow-inner font-mono text-2xl">np.cross(a, b)</code>
+            </h1>
+            <p class="mt-2 text-indigo-100">Step-by-step mathematical breakdown of the cross product</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+
+            <!-- Left Panel: Mathematical Breakdown -->
+            <div class="p-8 border-r border-slate-200 flex flex-col justify-between">
+
+                <!-- Vector Inputs -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-8 shadow-sm">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono text-lg font-bold w-6 text-indigo-600">a =</span>
+                            <input type="number" id="input-a-0"
+                                class="w-20 p-2 text-center rounded-md border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
+                                oninput="handleInputChange('a', 0, this.value)">
+                            <input type="number" id="input-a-1"
+                                class="w-20 p-2 text-center rounded-md border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
+                                oninput="handleInputChange('a', 1, this.value)">
+                            <input type="number" id="input-a-2"
+                                class="w-20 p-2 text-center rounded-md border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
+                                oninput="handleInputChange('a', 2, this.value)">
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono text-lg font-bold w-6 text-indigo-600">b =</span>
+                            <input type="number" id="input-b-0"
+                                class="w-20 p-2 text-center rounded-md border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
+                                oninput="handleInputChange('b', 0, this.value)">
+                            <input type="number" id="input-b-1"
+                                class="w-20 p-2 text-center rounded-md border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
+                                oninput="handleInputChange('b', 1, this.value)">
+                            <input type="number" id="input-b-2"
+                                class="w-20 p-2 text-center rounded-md border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
+                                oninput="handleInputChange('b', 2, this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matrix Visualizer -->
+                <div class="flex-1 flex flex-col items-center justify-center mb-8">
+                    <div class="grid grid-cols-3 gap-3 w-72 mb-8 relative" id="matrix-container">
+                        <div id="matrix-0-0">i</div>
+                        <div id="matrix-0-1">j</div>
+                        <div id="matrix-0-2">k</div>
+                        <div id="matrix-1-0"></div>
+                        <div id="matrix-1-1"></div>
+                        <div id="matrix-1-2"></div>
+                        <div id="matrix-2-0"></div>
+                        <div id="matrix-2-1"></div>
+                        <div id="matrix-2-2"></div>
+                    </div>
+
+                    <!-- Dynamic Math Display -->
+                    <div id="math-display"
+                        class="h-24 w-full flex items-center justify-center bg-slate-50 rounded-xl border border-slate-200">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Current Step Description -->
+                <div
+                    class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl text-indigo-900 shadow-sm min-h-[100px]">
+                    <h3 class="font-bold mb-1 flex items-center gap-2">
+                        <span id="step-number"
+                            class="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">0</span>
+                        <span id="step-title">Initialize Vectors</span>
+                    </h3>
+                    <p id="step-desc" class="text-sm opacity-80">Define arrays a and b. We setup a 3x3 matrix to find
+                        the determinant for the cross product.</p>
+                </div>
+            </div>
+
+            <!-- Right Panel: Python Code (Now Light Theme) -->
+            <div class="bg-slate-50 flex flex-col rounded-br-2xl sm:rounded-tr-2xl sm:rounded-bl-none overflow-hidden">
+                <div class="bg-slate-100 px-4 py-3 flex items-center gap-2 text-slate-600 border-b border-slate-200">
+                    <!-- Code2 Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                    <span class="font-mono text-sm font-semibold">cross_product.py</span>
+                </div>
+
+                <div id="code-container"
+                    class="p-4 flex-1 overflow-auto font-mono text-sm flex flex-col justify-center">
+                    <!-- Code injected via JS -->
+                </div>
+
+                <!-- Dynamic Controls / Trigger Arrows -->
+                <div class="bg-slate-100 p-6 border-t border-slate-200 shadow-[0_-10px_30px_rgba(0,0,0,0.03)]">
+                    <div class="flex items-center justify-between max-w-sm mx-auto">
+                        <button id="btn-prev" onclick="handlePrev()"
+                            class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all duration-200">
+                            <!-- ArrowLeft Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="19" x2="5" y1="12" y2="12" />
+                                <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                            Back
+                        </button>
+
+                        <button onclick="handleReset()"
+                            class="p-3 text-slate-400 hover:text-indigo-600 transition-colors" title="Reset to Start">
+                            <!-- RotateCcw Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path d="M3 3v5h5" />
+                            </svg>
+                        </button>
+
+                        <button id="btn-next" onclick="handleNext()"
+                            class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all duration-200">
+                            Next
+                            <!-- ArrowRight Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="5" x2="19" y1="12" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-center text-slate-500 text-xs mt-4">You can also use Keyboard Left/Right Arrows</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/cross_production.js"></script>
+</body>
+
+</html>

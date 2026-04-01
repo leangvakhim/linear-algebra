@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Algebra</title>
+    <!-- Add Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Optional: Add a nice font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-white min-h-screen text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                    Linear Algebra
+                </span>
+                Visualizers
+            </h1>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto">
+                Explore and understand complex mathematical concepts through interactive visual tools. Select a topic
+                below to get started.
+            </p>
+        </header>
+
+        <!-- Navigation Grid -->
+        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <li>
+                <a href="./html/linear_algebra.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Linear
+                        Algebra</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/cross_production.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Cross
+                        Product</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/matrix_multiplication.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Matrix
+                        Multiplication</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/matrix_inverse.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Matrix
+                        Inverse</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/matrix_transpose.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Matrix
+                        Transpose</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/determinant_matrix.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Matrix
+                        Determinant</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/svd.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">SVD</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/eigenvalue_and_eigenvector.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Eigenvalues
+                        & Eigenvectors</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+
+            <li>
+                <a href="./html/identity_matrix.html"
+                    class="group flex items-center justify-between p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+                    <span
+                        class="text-lg font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">Identity
+                        Matrix</span>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-500 transform group-hover:translate-x-1 transition-all"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </main>
+</body>
+</html>

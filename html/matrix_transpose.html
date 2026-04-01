@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Transpose Visualization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for elements that need specific transition delays */
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        /* Bracket styles */
+        .matrix-bracket-left {
+            width: 1rem;
+            border-top: 3px solid #1f2937;
+            border-left: 3px solid #1f2937;
+            border-bottom: 3px solid #1f2937;
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+        }
+
+        .matrix-bracket-right {
+            width: 1rem;
+            border-top: 3px solid #1f2937;
+            border-right: 3px solid #1f2937;
+            border-bottom: 3px solid #1f2937;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4 font-sans text-gray-800">
+
+    <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-center text-white">
+            <h1 class="text-3xl font-extrabold mb-2">Matrix Transpose (A<sup>T</sup>)</h1>
+            <p class="text-blue-100 font-medium text-lg">Visualizing the transformation of rows into columns</p>
+            <div
+                class="mt-4 inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg font-mono text-sm shadow-inner">
+                Rule: A<sub class="text-xs">i,j</sub> &rarr; A<sup>T</sup><sub class="text-xs">j,i</sub>
+            </div>
+        </div>
+
+        <!-- Main Visualization Area -->
+        <div class="p-8 lg:p-12 flex flex-col items-center min-h-[400px] justify-center relative">
+
+            <!-- Description Text -->
+            <div class="h-16 mb-8 flex items-center justify-center text-center">
+                <p id="step-description"
+                    class="text-lg md:text-xl font-semibold text-gray-700 transition-all duration-300"></p>
+            </div>
+
+            <!-- Matrices Container -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 w-full">
+
+                <!-- Matrix A (Original) -->
+                <div class="flex flex-col items-center">
+                    <span class="text-lg font-bold text-gray-600 mb-4 tracking-wider">MATRIX A (3&times;2)</span>
+                    <div class="flex">
+                        <div class="matrix-bracket-left"></div>
+                        <div class="grid grid-cols-2 gap-3 p-3 relative" id="matrix-a-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="matrix-bracket-right"></div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Transformation Arrow -->
+                <div class="flex flex-col items-center justify-center py-8">
+                    <span id="action-label"
+                        class="text-sm font-bold text-blue-500 h-6 mb-2 tracking-wide uppercase transition-opacity duration-300 opacity-0">Swapping</span>
+                    <svg id="transformation-arrow"
+                        class="w-10 h-10 md:w-16 md:h-16 text-gray-300 transition-all duration-500 ease-in-out"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </div>
+
+                <!-- Matrix A Transpose -->
+                <div class="flex flex-col items-center">
+                    <span class="text-lg font-bold text-gray-600 mb-4 tracking-wider">MATRIX A<sup>T</sup>
+                        (2&times;3)</span>
+                    <div class="flex">
+                        <div class="matrix-bracket-left"></div>
+                        <div class="grid grid-cols-3 gap-3 p-3 relative" id="matrix-at-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="matrix-bracket-right"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="bg-gray-50 border-t border-gray-100 p-6 flex items-center justify-between">
+            <!-- Progress Indicators -->
+            <div class="flex gap-2" id="progress-dots">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Dynamic Navigation Arrows -->
+            <div class="flex gap-4">
+                <button id="prev-btn" onclick="prevStep()"
+                    class="group flex items-center gap-2 px-6 py-3 bg-white border-2 border-gray-200 text-gray-600 rounded-xl font-bold transition-all duration-200 hover:bg-gray-100 hover:border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7">
+                        </path>
+                    </svg>
+                    Back
+                </button>
+                <button id="next-btn" onclick="nextStep()"
+                    class="group flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl font-bold transition-all duration-200 hover:bg-blue-700 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                    Next
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/matrix_transpose.js"></script>
+</body>
+
+</html>
